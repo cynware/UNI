@@ -1,0 +1,54 @@
+using System.Text.RegularExpressions;
+using Spectre.Console;
+
+namespace Proiect1
+{
+    ////////////////////////////////////////
+    public enum Verdict
+    {
+        Permis,
+        Cenzurat,
+        Blocat
+    }
+    ////////////////////////////////////////
+    public record ModerationResult(string Text, Verdict Verdict, IReadOnlyList<string> Found);
+    public class Moderator
+    {
+        public static readonly List<string> BANNED_WORDS_LIST = new List<string>()
+        {
+            "Pisica",
+            "Caine",
+            "Masina"
+        };
+        public static ModerationResult Moderate(string msg)
+        {
+            List<string> foundCensoredWords = new List<string>();
+
+            string modified = msg;
+            for (int i = 0; i < BANNED_WORDS_LIST.Count; i++)
+            {
+                var pattern = @"\b" + BANNED_WORDS_LIST[i] + @"\b";
+                Regex rgx = new Regex(pattern, RegexOptions.IgnoreCase);
+                Match match = rgx.Match(msg);
+
+                // TODO: use "match.captures" instead?
+                if (match.Success) foundCensoredWords.Add(match.Value);
+                
+
+                string censoredWord = "";
+                foreach(char c in BANNED_WORDS_LIST[i])
+                {
+                    censoredWord += "*";
+                }
+
+                modified = Regex.Replace(modified, pattern, censoredWord, RegexOptions.IgnoreCase);
+            }
+
+            Verdict verdict = Verdict.Permis;
+            if (foundCensoredWords.Count >= 3) verdict = Verdict.Blocat;
+            else if (foundCensoredWords.Count >= 1) verdict = Verdict.Cenzurat;
+
+            return new ModerationResult(foundCensoredWords.Count >= 3 ? "[REDACTED]" : modified, verdict, foundCensoredWords.AsReadOnly());
+        }
+    }
+}

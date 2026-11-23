@@ -1,10 +1,61 @@
-﻿namespace Proiect1
+﻿using Spectre.Console;
+
+namespace Proiect1
 {
     public class Program
     {
         public static void Main(string[] args)
         {
-            Console.WriteLine("haro everynyan :3");
+
+            bool exit = false;
+            while (!exit)
+            {
+                Console.Clear();
+
+                // var panel = new Panel("haro everynyan :3");
+                // AnsiConsole.Write(panel);
+
+                var choice = AnsiConsole.Prompt(new SelectionPrompt<string>()
+                .Title("Select an [green]option[/]:")
+                .AddChoices("Moderate a message", "Key Words", "Moderate in Bulk", "Exit"));
+
+                switch (choice)
+                {
+                    case "Moderate a message":
+                        string mesaj = AnsiConsole.Ask<string>("[green]Enter a message[/]:");
+
+                        // AnsiConsole.WriteLine(mesaj);
+                        ModerationResult moderatedMessage = Moderator.Moderate(mesaj);
+
+                        var verdict = "VERDICT: " + Enum.GetName(typeof(Verdict), moderatedMessage.Verdict) + "\n";
+                        var bannedWordsTable = new Table();
+                        bannedWordsTable.AddColumn("Banned Words");
+                        foreach (var word in moderatedMessage.Found)
+                        {
+                            bannedWordsTable.AddRow(word);
+                        }
+                        AnsiConsole.Write(bannedWordsTable);
+                        AnsiConsole.WriteLine("> " + moderatedMessage.Text);
+
+                        Console.Clear();
+
+                        var panel_results = new Panel(verdict + "> " + moderatedMessage.Text).Header("RESULTS").RoundedBorder();
+                        AnsiConsole.Write(panel_results);
+                        break;
+                    case "Exit":
+                        exit = true;
+                        break;
+                    default:
+                        break;
+                }
+
+                if (!exit)
+                {         
+                    AnsiConsole.Write("Press anything to continue...");
+                    Console.ReadKey();
+                }
+            }
         }
+
     }
 }
