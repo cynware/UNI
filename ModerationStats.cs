@@ -6,11 +6,12 @@ namespace Proiect1
     {
         public static ModeratorStats instance;
 
+        private List<ModerationResult> resultHistory = new List<ModerationResult>();
         private ModeratorStats()
         {
             Moderator.MessageModerated += (ModerationResult result) =>
             {
-                AnsiConsole.WriteLine("Message moderated oop oop!");
+                resultHistory.Add(result);
             };
         }
         /////////////////////////////////////////////////////////////////////////

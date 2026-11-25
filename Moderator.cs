@@ -16,12 +16,35 @@ namespace Proiect1
     {
         public static event Action<ModerationResult>? MessageModerated;
 
-        public static readonly List<string> BANNED_WORDS_LIST = new List<string>()
+        private static List<string> BANNED_WORDS_LIST = new List<string>()
         {
             "Pisica",
             "Caine",
             "Masina"
         };
+
+        public static List<String> GetBannedWords()
+        {
+            return BANNED_WORDS_LIST;
+        }
+
+        public static List<String> AddBannedWord(string word)
+        {
+            if(BANNED_WORDS_LIST.Contains(word)) return BANNED_WORDS_LIST;
+            
+            BANNED_WORDS_LIST.Add(word);
+            return BANNED_WORDS_LIST;
+        }
+
+           public static List<String> RemoveBannedWord(string word)
+        {
+            if(!BANNED_WORDS_LIST.Contains(word)) return BANNED_WORDS_LIST;
+            
+            BANNED_WORDS_LIST.Remove(word);
+            return BANNED_WORDS_LIST;
+        }
+
+        //////////////////////////////////////////////////////////////////////////////////////
         public static ModerationResult Moderate(string msg)
         {
             List<string> foundCensoredWords = new List<string>();

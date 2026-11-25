@@ -49,11 +49,34 @@ namespace Proiect1
                     case "Key Words":
                         var choice_keyWords = AnsiConsole.Prompt(new SelectionPrompt<string>()
                         .Title("(KEY WORDS) Select an [green]option[/]:")
-                        .AddChoices("List", "Add", "Delete", "Back"));
+                        .AddChoices("List", "Add", "Delete", "<-- BACK"));
 
-                        switch(choice_keyWords)
+                        Console.Clear();
+                        switch (choice_keyWords)
                         {
-                            case "Back":
+                            case "List":
+
+                                var words = Moderator.GetBannedWords();
+                                for (int i = 0; i < words.Count; i++)
+                                {
+                                    AnsiConsole.WriteLine(words[i]);
+                                }
+                                skipPause = false;
+                                // AnsiConsole.Write(new Serp) -- intenet isnt workign and i forgot the thing
+                                break;
+                            case "Add":
+                                var word = AnsiConsole.Ask<string>("Type in a key word: ");
+                                Moderator.AddBannedWord(word);
+                                break;
+                            case "Delete":
+                                var wordChoice = AnsiConsole.Prompt(new SelectionPrompt<string>()
+                                    .Title("Select a word to [green]delete[/] from the banned list:")
+                                    .AddChoices(Moderator.GetBannedWords().ToArray().Append("<-- BACK")));
+
+                                if (wordChoice != "<-- BACK") Moderator.RemoveBannedWord(wordChoice);
+                                skipPause = true;
+                                break;
+                            case "<-- BACK":
                                 skipPause = true;
                                 break;
                             default:
@@ -62,12 +85,13 @@ namespace Proiect1
                         break;
                     case "Exit":
                         exit = true;
+                        skipPause = true;
                         break;
                     default:
                         break;
                 }
 
-                if (!exit && !skipPause)
+                if (!skipPause)
                 {
                     skipPause = false;
                     AnsiConsole.Write("Press anything to continue...");
