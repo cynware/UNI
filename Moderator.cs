@@ -14,6 +14,8 @@ namespace Proiect1
     public record ModerationResult(string Text, Verdict Verdict, IReadOnlyList<string> Found);
     public class Moderator
     {
+        public static event Action<ModerationResult>? MessageModerated;
+
         public static readonly List<string> BANNED_WORDS_LIST = new List<string>()
         {
             "Pisica",
@@ -32,7 +34,10 @@ namespace Proiect1
                 Match match = rgx.Match(msg);
 
                 // TODO: use "match.captures" instead?
-                if (match.Success) foundCensoredWords.Add(match.Value);
+                if (match.Success)
+                {
+                    foundCensoredWords.Add(match.Value);
+                }
                 
 
                 string censoredWord = "";
@@ -48,7 +53,10 @@ namespace Proiect1
             if (foundCensoredWords.Count >= 3) verdict = Verdict.Blocat;
             else if (foundCensoredWords.Count >= 1) verdict = Verdict.Cenzurat;
 
-            return new ModerationResult(foundCensoredWords.Count >= 3 ? "[REDACTED]" : modified, verdict, foundCensoredWords.AsReadOnly());
+            ModerationResult result = new ModerationResult(foundCensoredWords.Count >= 3 ? "[REDACTED]" : modified, verdict, foundCensoredWords.AsReadOnly());
+            if (verdict != Verdict.Permis && MessageModerated != null) MessageModerated.Invoke(result);
+
+            return result;
         }
     }
 }

@@ -6,8 +6,12 @@ namespace Proiect1
     {
         public static void Main(string[] args)
         {
+            // SINGLETONS
+            ModeratorStats moderatorStats = ModeratorStats.GetInstance();
 
+            ////////////////////////////////////////////////////////
             bool exit = false;
+            bool skipPause = false;
             while (!exit)
             {
                 Console.Clear();
@@ -15,11 +19,11 @@ namespace Proiect1
                 // var panel = new Panel("haro everynyan :3");
                 // AnsiConsole.Write(panel);
 
-                var choice = AnsiConsole.Prompt(new SelectionPrompt<string>()
+                var choice_main = AnsiConsole.Prompt(new SelectionPrompt<string>()
                 .Title("Select an [green]option[/]:")
                 .AddChoices("Moderate a message", "Key Words", "Moderate in Bulk", "Exit"));
 
-                switch (choice)
+                switch (choice_main)
                 {
                     case "Moderate a message":
                         string mesaj = AnsiConsole.Ask<string>("[green]Enter a message[/]:");
@@ -42,6 +46,20 @@ namespace Proiect1
                         var panel_results = new Panel(verdict + "> " + moderatedMessage.Text).Header("RESULTS").RoundedBorder();
                         AnsiConsole.Write(panel_results);
                         break;
+                    case "Key Words":
+                        var choice_keyWords = AnsiConsole.Prompt(new SelectionPrompt<string>()
+                        .Title("(KEY WORDS) Select an [green]option[/]:")
+                        .AddChoices("List", "Add", "Delete", "Back"));
+
+                        switch(choice_keyWords)
+                        {
+                            case "Back":
+                                skipPause = true;
+                                break;
+                            default:
+                                break;
+                        }
+                        break;
                     case "Exit":
                         exit = true;
                         break;
@@ -49,8 +67,9 @@ namespace Proiect1
                         break;
                 }
 
-                if (!exit)
-                {         
+                if (!exit && !skipPause)
+                {
+                    skipPause = false;
                     AnsiConsole.Write("Press anything to continue...");
                     Console.ReadKey();
                 }
