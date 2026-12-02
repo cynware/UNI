@@ -26,9 +26,19 @@ namespace Proiect1
                 switch (choice_main)
                 {
                     case "Moderate a message":
+                        ////////////////////////////////////////////////////////////////////////////
                         string mesaj = AnsiConsole.Ask<string>("[green]Enter a message[/]:");
-
-                        // AnsiConsole.WriteLine(mesaj);
+                        if (string.IsNullOrEmpty(mesaj.Trim()))
+                        {
+                            AnsiConsole.WriteLine("Message cannot be empty.");
+                            break;
+                        }
+                        else if(mesaj.Length > 500)
+                        {
+                            AnsiConsole.WriteLine("Message cannot exceed 500 characters.");
+                            break;
+                        }
+                        ////////////////////////////////////////////////////////////////////////////
                         ModerationResult moderatedMessage = Moderator.Moderate(mesaj);
 
                         var verdictTxt = Enum.GetName(typeof(Verdict), moderatedMessage.Verdict);
@@ -68,7 +78,22 @@ namespace Proiect1
                                 break;
                             case "Add":
                                 var word = AnsiConsole.Ask<string>("Type in a key word: ");
-                                Moderator.AddBannedWord(word);
+                                if(string.IsNullOrEmpty(word.Trim()))
+                                {
+                                    AnsiConsole.WriteLine("Word cannot be null or empty.");
+                                    break;
+                                }
+                                else if (word.Length > 64)
+                                {
+                                    AnsiConsole.WriteLine("Word cannot exceed 64 characters.");
+                                    break;
+                                }
+                                else if(Moderator.GetBannedWords().Contains(word.ToLower())) // duplicate word
+                                {
+                                    AnsiConsole.WriteLine("Word already exists in the list.");
+                                    break;
+                                }
+                                Moderator.AddBannedWord(word.ToLower());
                                 break;
                             case "Delete":
                                 var wordChoice = AnsiConsole.Prompt(new SelectionPrompt<string>()

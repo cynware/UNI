@@ -18,9 +18,8 @@ namespace Proiect1
 
         private static List<string> BANNED_WORDS_LIST = new List<string>()
         {
-            "Pisica",
-            "Caine",
-            "Masina"
+            "pisica",
+            "caine",
         };
 
         public static List<String> GetBannedWords()
