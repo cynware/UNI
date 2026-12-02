@@ -61,7 +61,7 @@ namespace Proiect1
                     foundCensoredWords.Add(item.Value);
                 }
 
-                // theres prolly a better way to do this but whatever
+                // theres prolly a better way to do this but whateverd
                 string censoredWord = "";
                 foreach(char c in BANNED_WORDS_LIST[i])
                 {
