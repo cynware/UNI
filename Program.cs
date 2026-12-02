@@ -31,7 +31,8 @@ namespace Proiect1
                         // AnsiConsole.WriteLine(mesaj);
                         ModerationResult moderatedMessage = Moderator.Moderate(mesaj);
 
-                        var verdict = "VERDICT: " + Enum.GetName(typeof(Verdict), moderatedMessage.Verdict) + "\n";
+                        var verdictTxt = Enum.GetName(typeof(Verdict), moderatedMessage.Verdict);
+                        var verdict = $"VERDICT: [{Util.GetColorFromVerdict(moderatedMessage.Verdict)}]" + verdictTxt + "[/]\n";
                         var bannedWordsTable = new Table();
                         bannedWordsTable.AddColumn("Banned Words");
                         foreach (var word in moderatedMessage.Found)
@@ -43,8 +44,9 @@ namespace Proiect1
 
                         Console.Clear();
 
-                        var panel_results = new Panel(verdict + "> " + moderatedMessage.Text).Header("RESULTS").RoundedBorder();
+                        var panel_results = new Panel($"{verdict}>{moderatedMessage.Text}").Header("RESULTS").RoundedBorder();
                         AnsiConsole.Write(panel_results);
+                        AnsiConsole.WriteLine(moderatedMessage.Found.Count);
                         break;
                     case "Key Words":
                         var choice_keyWords = AnsiConsole.Prompt(new SelectionPrompt<string>()

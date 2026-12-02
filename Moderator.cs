@@ -28,7 +28,7 @@ namespace Proiect1
             return BANNED_WORDS_LIST;
         }
 
-        public static List<String> AddBannedWord(string word)
+        public static List<string> AddBannedWord(string word)
         {
             if(BANNED_WORDS_LIST.Contains(word)) return BANNED_WORDS_LIST;
             
@@ -36,7 +36,7 @@ namespace Proiect1
             return BANNED_WORDS_LIST;
         }
 
-           public static List<String> RemoveBannedWord(string word)
+           public static List<string> RemoveBannedWord(string word)
         {
             if(!BANNED_WORDS_LIST.Contains(word)) return BANNED_WORDS_LIST;
             
@@ -54,15 +54,14 @@ namespace Proiect1
             {
                 var pattern = @"\b" + BANNED_WORDS_LIST[i] + @"\b";
                 Regex rgx = new Regex(pattern, RegexOptions.IgnoreCase);
-                Match match = rgx.Match(msg);
+                MatchCollection match = rgx.Matches(msg);
 
-                // TODO: use "match.captures" instead?
-                if (match.Success)
+                foreach(Match item in match)
                 {
-                    foundCensoredWords.Add(match.Value);
+                    foundCensoredWords.Add(item.Value);
                 }
-                
 
+                // theres prolly a better way to do this but whatever
                 string censoredWord = "";
                 foreach(char c in BANNED_WORDS_LIST[i])
                 {
@@ -76,7 +75,7 @@ namespace Proiect1
             if (foundCensoredWords.Count >= 3) verdict = Verdict.Blocat;
             else if (foundCensoredWords.Count >= 1) verdict = Verdict.Cenzurat;
 
-            ModerationResult result = new ModerationResult(foundCensoredWords.Count >= 3 ? "[REDACTED]" : modified, verdict, foundCensoredWords.AsReadOnly());
+            ModerationResult result = new ModerationResult(foundCensoredWords.Count >= 3 ? " REDACTED <" : modified, verdict, foundCensoredWords.AsReadOnly());
             if (verdict != Verdict.Permis && MessageModerated != null) MessageModerated.Invoke(result);
 
             return result;
