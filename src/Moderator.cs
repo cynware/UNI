@@ -53,7 +53,7 @@ namespace Proiect1
             {
                 var pattern = @"\b" + BANNED_WORDS_LIST[i] + @"\b";
                 Regex rgx = new Regex(pattern, RegexOptions.IgnoreCase);
-                MatchCollection match = rgx.Matches(msg);
+                MatchCollection match = rgx.Matches(Markup.Escape(msg));
 
                 foreach(Match item in match)
                 {

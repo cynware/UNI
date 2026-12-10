@@ -13,5 +13,11 @@ namespace Proiect1
         {
             return verdictCol[verdict];
         }
+
+        public static string? FetchFileContent(string path)
+        {
+            if (!File.Exists(path)) return null;
+            return File.ReadAllText(path);
+        }
     }
 }
