@@ -1,41 +1,39 @@
 using Microsoft.Data.Sqlite;
+using Spectre.Console;
 
 namespace Proiect1
 {
     public sealed class KeywordRepository
     {
-        private static readonly Lazy<KeywordRepository> instance = new Lazy<KeywordRepository>(() => new KeywordRepository());
+        public static readonly Lazy<KeywordRepository> Instance = new Lazy<KeywordRepository>(() => new KeywordRepository());
 
         private KeywordRepository()
         {
             // blehhhh
         }
 
-        public static KeywordRepository Instance = instance.Value;
-
         public async Task InitializeAsync()
         {
-            using var conncetion = new SqliteConnection("Data Source=bazadedate.db");
-            conncetion.Open();
+            using var connection = new SqliteConnection("Data Source=bazadedate.db");
+            await connection.OpenAsync();
 
+            using var command = connection.CreateCommand();
+            command.CommandText = Util.FetchFileContent("src/sql/Init.sql");
+            await command.ExecuteNonQueryAsync();
 
-            using var command = conncetion.CreateCommand();
-            command.CommandText = Util.FetchFileContent("sql/Init.sql");
-            // conncetion.CreateCommand(Util.FetchFileContent("sql/Init.sql"));
-            conncetion.Close();
-            
         }
 
-        public async Task GetAllAsync()
+        public async Task<List<string>> GetAllAsync()
         {
+            throw new NotImplementedException();
         }
-        public async Task AddAsync()
+        public async Task<bool> AddAsync(string keyword)
         {
-            
+            throw new NotImplementedException();
         }
-        public async Task DeleteAsync()
+        public async Task<bool> DeleteAsync(string keyword)
         {
-            
+            throw new NotImplementedException();
         }
     }
 }

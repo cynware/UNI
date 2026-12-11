@@ -8,6 +8,10 @@ namespace Proiect1
         {
             // SINGLETONS
             ModeratorStats moderatorStats = ModeratorStats.GetInstance();
+            
+            // INIT
+            KeywordRepository keywordRepository = KeywordRepository.Instance.Value;
+            await keywordRepository.InitializeAsync();
 
             ////////////////////////////////////////////////////////
             bool exit = false;
