@@ -16,15 +16,16 @@ namespace Proiect1
     {
         public static event Action<ModerationResult>? MessageModerated;
 
-        private static List<string> BANNED_WORDS_LIST = new List<string>()
-        {
-            "pisica",
-            "caine",
-        };
+        private static List<string> BANNED_WORDS_LIST = new List<string>();
 
         public static List<String> GetBannedWords()
         {
             return BANNED_WORDS_LIST;
+        }
+
+        public static void SetBannedWords(IEnumerable<string> words)
+        {
+            BANNED_WORDS_LIST = words.ToList();
         }
 
         public static List<string> AddBannedWord(string word)
@@ -75,7 +76,7 @@ namespace Proiect1
             else if (foundCensoredWords.Count >= 1) verdict = Verdict.Cenzurat;
 
             ModerationResult result = new ModerationResult(foundCensoredWords.Count >= 3 ? " REDACTED <" : modified, verdict, foundCensoredWords.AsReadOnly());
-            if (verdict != Verdict.Permis && MessageModerated != null) MessageModerated.Invoke(result);
+            MessageModerated?.Invoke(result);
 
             return result;
         }

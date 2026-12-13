@@ -2,6 +2,8 @@ namespace Proiect1
 {
     public class Util
     {
+        public const string ConnectionString = "Data Source=bazadedate.db";
+
         private static Dictionary<Verdict, string> verdictCol = new Dictionary<Verdict, string>
         {
           {Verdict.Permis, "green"},
